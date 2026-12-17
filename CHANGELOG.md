@@ -6,6 +6,10 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-17
+
+First release.
+
 ### Added
 
 - Claude plan usage of the Claude Agent provider in the OpenCode prompt
@@ -14,3 +18,16 @@ All notable changes to this project are listed here. The format follows
   status and the age of the reading.
 - The latest reading is kept in OpenCode's plugin storage, across restarts
   and open TUIs.
+
+Tested on OpenCode 2.5.0 with Claude Code 2.1.340 (Claude Pro, Linux): the
+footer and `/claude-usage` in a real TUI, with the plugin loaded from a
+folder, from the packed tarball, and installed by OpenCode from GitHub. The
+reading came back after a TUI restart, and OpenCode's `/usage` was
+unchanged. `npm test` covers parsing, levels, and the footer and dialog text.
+
+Known issues: the reading changes only when a Claude Agent reply arrives;
+the yellow and red footer colors have not been seen in a real TUI yet; the
+rate-limit field it reads is not a documented OpenCode API.
+
+[Unreleased]: https://github.com/klockmt/opencode-cc-usage/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/klockmt/opencode-cc-usage/releases/tag/v0.1.0
