@@ -6,6 +6,10 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The OpenTUI peer dependencies follow OpenCode's plugin API: 0.8.0 or later.
+
 ## [0.1.0] - 2026-12-17
 
 First release.
