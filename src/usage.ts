@@ -116,6 +116,17 @@ function windowLine(window: UsageWindow, now: number, width: number): string {
   return `${label}${percentText(window, now)} used · resets ${reset}`
 }
 
+/** The /claude-usage-footer command title. Example: footerToggleTitle(store.footerHidden === true) */
+export function footerToggleTitle(footerHidden: boolean): string {
+  return footerHidden ? "Show Claude usage in the footer" : "Hide Claude usage in the footer"
+}
+
+/** The toast after /claude-usage-footer, given the new state. */
+export function footerToggledMessage(footerHidden: boolean): string {
+  if (!footerHidden) return "Claude usage is back in the footer."
+  return "Footer hidden. /claude-usage still shows the usage; /claude-usage-footer brings the footer back."
+}
+
 /** The /claude-usage dialog text. Example: dialogMessage(store.last, Date.now()) */
 export function dialogMessage(reading: ClaudeUsageReading | undefined, now: number): string {
   if (!reading) {

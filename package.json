@@ -1,6 +1,6 @@
 {
   "name": "opencode-cc-usage",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Claude plan usage (5-hour and weekly limits) in the OpenCode prompt footer for the Claude Agent provider. No token, no network.",
   "type": "module",
   "license": "MIT",
@@ -31,8 +31,8 @@
     "test": "node test/usage.test.mjs"
   },
   "peerDependencies": {
-    "@opentui/core": ">=0.5.0",
-    "@opentui/solid": ">=0.5.0",
+    "@opentui/core": ">=0.8.0",
+    "@opentui/solid": ">=0.8.0",
     "solid-js": ">=1.9.0"
   },
   "peerDependenciesMeta": {

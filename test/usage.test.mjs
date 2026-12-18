@@ -99,5 +99,13 @@ const afterReset = usage.dialogMessage(reading, at("2026-12-18T01:30:00Z")).spli
 if (/^5h +reset at 01:00, no reply since$/.test(afterReset)) ok("dialog: window past its reset"); else fail("dialog: window past its reset", afterReset)
 if (usage.dialogMessage(undefined, now).includes("No reading yet")) ok("dialog: no reading yet"); else fail("dialog: no reading yet")
 
+// footer toggle (/claude-usage-footer)
+same("toggle title while the footer shows", usage.footerToggleTitle(false), "Hide Claude usage in the footer")
+same("toggle title while the footer is hidden", usage.footerToggleTitle(true), "Show Claude usage in the footer")
+const hiddenMessage = usage.footerToggledMessage(true)
+if (hiddenMessage.includes("/claude-usage-footer") && hiddenMessage.includes("/claude-usage ")) ok("hidden message says how to see usage and undo")
+else fail("hidden message says how to see usage and undo", hiddenMessage)
+same("shown message", usage.footerToggledMessage(false), "Claude usage is back in the footer.")
+
 if (fails === 0) console.log("all tests passed")
 else { console.log(`${fails} test(s) failed`); process.exit(1) }
