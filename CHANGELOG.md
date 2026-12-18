@@ -6,6 +6,8 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-17
+
 ### Added
 
 - `/claude-usage-footer` hides the usage footer, or brings it back. The
@@ -16,6 +18,20 @@ All notable changes to this project are listed here. The format follows
 ### Changed
 
 - The OpenTUI peer dependencies follow OpenCode's plugin API: 0.8.0 or later.
+
+Tested on OpenCode 2.5.1 with Claude Code 2.1.340 (Claude Pro, Linux), in a
+real TUI: `/claude-usage-footer` hid the footer, the footer stayed hidden
+after a TUI restart with the command renamed to "Show…", and a second run
+brought it back; both commands are in the palette. The footer turned the
+theme's warning color at 88% and its error color at 92%.
+`opencode plugin add opencode-cc-usage` installed the package and added it
+to `cli.json` once, also when run twice. `src/tui.tsx` type-checks against
+`@opencode/plugin` 2.5.0, and `npm test` passes.
+
+Known issues: the reading changes only when a Claude Agent reply arrives;
+the rate-limit field it reads is not a documented OpenCode API; whether an
+already open TUI loads the plugin without `/reload` after
+`opencode plugin add` is not tested.
 
 ## [0.1.0] - 2026-12-17
 
@@ -40,5 +56,6 @@ Known issues: the reading changes only when a Claude Agent reply arrives;
 the yellow and red footer colors have not been seen in a real TUI yet; the
 rate-limit field it reads is not a documented OpenCode API.
 
-[Unreleased]: https://github.com/klockmt/opencode-cc-usage/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/klockmt/opencode-cc-usage/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/klockmt/opencode-cc-usage/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/klockmt/opencode-cc-usage/releases/tag/v0.1.0
