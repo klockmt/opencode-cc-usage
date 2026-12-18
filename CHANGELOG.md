@@ -6,6 +6,11 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- README: install with one command, `opencode plugin add opencode-cc-usage`,
+  and how to get new versions on their own (`@latest`).
+
 ### Changed
 
 - The OpenTUI peer dependencies follow OpenCode's plugin API: 0.8.0 or later.

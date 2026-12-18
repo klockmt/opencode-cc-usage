@@ -29,6 +29,29 @@ Extra usage  off
 Seen 3 min ago, with the last Claude Agent reply.
 ```
 
+## Install
+
+```sh
+opencode plugin add opencode-cc-usage
+```
+
+This installs the package and adds it to `~/.config/opencode/cli.json`. Open
+OpenCode, or run `/reload` in one that is already open. The footer appears
+after the next Claude Agent reply.
+
+The package stays on the version it installed; `opencode plugin update`
+updates it. To get new versions on their own, add `opencode-cc-usage@latest`
+instead: OpenCode then checks on startup and every 24 hours.
+
+To add it by hand, list it in `~/.config/opencode/cli.json` (TUI plugins go
+there, not in `opencode.json`):
+
+```json
+{
+  "plugins": ["opencode-cc-usage"]
+}
+```
+
 ## How it works
 
 With every reply, Claude Code reports your plan's rate-limit windows, and
@@ -48,27 +71,13 @@ Anthropic's undocumented usage endpoint with your Claude Code token.
 - **Claude Agent only.** Other providers carry no plan usage.
 - **Undocumented data.** The rate-limit field (`native.rateLimit`) is not a
   documented OpenCode API and may change in a future release. Tested with
-  OpenCode 2.5.0 and Claude Code 2.1.340.
+  OpenCode 2.5.0 and 2.5.1, and Claude Code 2.1.340.
 
 ## Requirements
 
 - OpenCode 2.5.0 or later (V2 plugins).
 - The [Claude Agent](https://opencode.ai/docs/claude-agent) provider, with
   Claude Code signed in to a Claude subscription.
-
-## Install
-
-Add the package to `~/.config/opencode/cli.json` (TUI plugins go there, not in
-`opencode.json`):
-
-```json
-{
-  "plugins": ["opencode-cc-usage"]
-}
-```
-
-OpenCode installs it and reloads the TUI. The footer appears after the next
-Claude Agent reply.
 
 ## Development
 
