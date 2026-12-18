@@ -8,6 +8,8 @@ All notable changes to this project are listed here. The format follows
 
 ### Added
 
+- `/claude-usage-footer` hides the usage footer, or brings it back. The
+  choice is kept across restarts and open TUIs.
 - README: install with one command, `opencode plugin add opencode-cc-usage`,
   and how to get new versions on their own (`@latest`).
 

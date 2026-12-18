@@ -29,6 +29,10 @@ Extra usage  off
 Seen 3 min ago, with the last Claude Agent reply.
 ```
 
+- **`/claude-usage-footer`** (also in the command palette): hides the footer,
+  or brings it back. The choice is kept across restarts; `/claude-usage`
+  works either way.
+
 ## Install
 
 ```sh
